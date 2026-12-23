@@ -1,10 +1,37 @@
 # Payment Risk Ranking
 
+**Applied machine learning • Python • scikit-learn • Reproducible benchmark**
+
 A fraud analyst can review 20 payments a day. Which 20 should make the queue?
+
+This AI-assisted educational portfolio prototype demonstrates supervised learning on synthetic data. It is not a PayPal product, a production decision system, or a claim of independent model development.
 
 This Python project trains and evaluates transaction-ranking models for end-of-day review. Across 20 held-out days, gradient boosting with account history found **160 of 439 simulated frauds in 400 reviews**. Reviewing the largest payments found 22. The experiment uses generated transactions and requires no customer data, API keys or external dataset.
 
 ![Fraud cases found at the same review capacity. Largest amount 22, logistic regression with history 47, boosting on raw inputs 71, boosting with history 160.](reports/model-comparison.svg)
+
+## What the machine learning actually does
+
+The models are trained from labelled historical payments, not a dashboard rule that simply hard-codes scores. For a new batch, the trained model estimates a ranking score using transaction values, timing and previous account/device activity, then selects the top-scoring records for each day's review queue. The model does not automatically decline payments.
+
+```mermaid
+flowchart LR
+    A[Generated transactions] --> B[Point-in-time features]
+    B --> C[Chronological train/validation/test]
+    C --> D[Logistic regression and gradient boosting]
+    D --> E[Select on validation data]
+    E --> F[Evaluate frozen model on later data]
+    F --> G[Top 20 daily review queue]
+```
+
+| ML concept | How this project demonstrates it |
+| --- | --- |
+| Supervised binary classification | Train logistic regression and histogram gradient boosting on mature binary fraud labels. |
+| Feature engineering | Compare 4 amount/time features with 12 total features including prior behavioural signals. |
+| Controlled comparison | Keep boosting hyperparameters and test set constant while adding history features. |
+| Leakage control | Point-in-time features, delayed-label gaps and chronological splits; model selection uses validation only. |
+| Imbalanced evaluation | Average precision, precision/recall at a fixed budget, and day-level bootstrap uncertainty; not headline accuracy. |
+| Responsible use | Human review queue, subgroup checks, cold-start uncertainty and explicit synthetic-data limits. |
 
 ## What improved the ranking?
 
@@ -55,6 +82,16 @@ Open `queue.csv` and filter for `review=True`. It contains an event ID, UTC time
 At 20 reviews a day the model missed 279 frauds and flagged 240 genuine payments. Its recall was **57.4% for unfamiliar devices** (74/129) and **27.7% for previously seen devices** (86/310). Device familiarity is a blind spot worth investigating. Only 65 holdout payments came from accounts with fewer than five earlier transactions, and none were labelled fraudulent. Cold-start fraud recall therefore remains unknown.
 
 The simulator encodes assumptions about how fraud looks. These figures measure how well a system can recover signals under those assumptions. Real-world validation would require representative labelled transactions, actual dispute delays and analyst outcomes. The output is a ranking score for a human review queue. Using it for automatic declines or interpreting it as a calibrated probability requires separate validation.
+
+## Interview walkthrough
+
+- Why is a time-based split preferable to randomly splitting payment records in this setting?
+- At 20 reviews/day, what do the 160 detected frauds, 240 genuine flagged payments and 279 missed frauds tell us?
+- Why might a larger review budget increase recall while reducing precision?
+- What must be validated before deploying on meaningful labelled real-world data?
+- Which feature family contributed 89 additional simulated fraud detections, and why is that comparison useful?
+
+The [source code](riskrank/experiment.py), [tests](tests/test_experiment.py) and [benchmark metrics](reports/metrics.json) are the evidence for these discussion points. The code and figures are AI-assisted; reproduce the experiment and understand the design before presenting it as portfolio work.
 
 ## Bring your own transaction CSV
 
