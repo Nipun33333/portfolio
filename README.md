@@ -2,11 +2,16 @@
 
 🌐 **Live site:** https://nipun-agarwal.sites.tab.bot/
 
-My personal portfolio website as a B.Tech AI & ML student and developer: projects, internships, skills and resume in one place.
+Personal portfolio of a B.Tech AI & ML student at COER University (2024–2028), focused on applied machine learning, LLM-powered applications, evaluation and dependable software.
 
-## Machine learning project
+## Featured AI/ML work
 
-[Payment Risk Ranking](projects/payment-risk-ranking) compares fraud detection models under a daily review budget and includes a reproducible benchmark on 108,000 simulated payments.
+- **[Payment Risk Ranking](projects/payment-risk-ranking)** — AI-assisted, reproducible Python/scikit-learn portfolio prototype comparing logistic regression and gradient boosting with chronological splits, delayed labels, point-in-time features, and a strict daily review budget. The selected model found **160 of 439 frauds in 400 reviews** on 24,000 held-out simulated payments (40.0% precision, 36.4% recall). These are synthetic benchmark results, not production fraud-detection claims. [Model results](projects/payment-risk-ranking/reports/metrics.json) · [Reproduce and test](projects/payment-risk-ranking#reproduce-the-experiment).
+- **[Global Website Agent](https://github.com/Nipun33333/GLOBAL-WEBSITE-AGENT)** — a multi-stage Python/Gemini application with PostgreSQL state, model fallback, browser verification and tests. Read its readiness and limitations before running any live workflow.
+- **[AI Security Lab](https://github.com/Nipun33333/YGF-AI-Security-OWASP-2026)** — 33 sandbox scenarios and 132 deterministic offline fixture outcomes covering LLM and agent control boundaries. Provider labels in the fixtures do not establish real provider performance.
+- **[Global AI Highlight Clipper](https://github.com/Nipun33333/global-ai-highlight-clipper)** — local Whisper transcription and Ollama inference with a smaller-model fallback; adapted from GTAClipper with attribution.
+
+These projects demonstrate experimental design, model comparison, Python data pipelines and reliability/safety evaluation. They do not imply production deployment or mastery of unlisted tools.
 
 ## Tech used
 
