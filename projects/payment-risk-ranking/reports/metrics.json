@@ -1,0 +1,133 @@
+{
+  "budget_per_day": 20,
+  "label_delay_days": 3,
+  "selected_model": "boosted_history",
+  "selection_rule": "validation caught at daily budget, then validation average precision",
+  "periods": {
+    "train": {
+      "first": "2025-01-01T00:02:18+00:00",
+      "last": "2025-02-15T23:57:00+00:00",
+      "rows": 55200
+    },
+    "validation": {
+      "first": "2025-02-19T00:00:56+00:00",
+      "last": "2025-03-08T23:59:08+00:00",
+      "rows": 21600
+    },
+    "test": {
+      "first": "2025-03-12T00:00:16+00:00",
+      "last": "2025-03-31T23:59:41+00:00",
+      "rows": 24000
+    }
+  },
+  "excluded_label_rows": 7200,
+  "validation": {
+    "amount_only": {
+      "average_precision": 0.038598406838062704,
+      "precision_at_budget": 0.07777777777777778,
+      "recall_at_budget": 0.09302325581395349,
+      "caught": 28,
+      "reviews": 360,
+      "frauds": 301,
+      "payments": 21600
+    },
+    "logistic_history": {
+      "average_precision": 0.056031028335886496,
+      "precision_at_budget": 0.1111111111111111,
+      "recall_at_budget": 0.132890365448505,
+      "caught": 40,
+      "reviews": 360,
+      "frauds": 301,
+      "payments": 21600
+    },
+    "boosted_raw": {
+      "average_precision": 0.056312267964361756,
+      "precision_at_budget": 0.10277777777777777,
+      "recall_at_budget": 0.12292358803986711,
+      "caught": 37,
+      "reviews": 360,
+      "frauds": 301,
+      "payments": 21600
+    },
+    "boosted_history": {
+      "average_precision": 0.21627854925104315,
+      "precision_at_budget": 0.24722222222222223,
+      "recall_at_budget": 0.2956810631229236,
+      "caught": 89,
+      "reviews": 360,
+      "frauds": 301,
+      "payments": 21600
+    }
+  },
+  "test": {
+    "amount_only": {
+      "average_precision": 0.022398083071640415,
+      "precision_at_budget": 0.055,
+      "recall_at_budget": 0.05011389521640091,
+      "caught": 22,
+      "reviews": 400,
+      "frauds": 439,
+      "payments": 24000
+    },
+    "logistic_history": {
+      "average_precision": 0.05238316480978698,
+      "precision_at_budget": 0.1175,
+      "recall_at_budget": 0.1070615034168565,
+      "caught": 47,
+      "reviews": 400,
+      "frauds": 439,
+      "payments": 24000
+    },
+    "boosted_raw": {
+      "average_precision": 0.08993662088734405,
+      "precision_at_budget": 0.1775,
+      "recall_at_budget": 0.16173120728929385,
+      "caught": 71,
+      "reviews": 400,
+      "frauds": 439,
+      "payments": 24000
+    },
+    "boosted_history": {
+      "average_precision": 0.34398358896001463,
+      "precision_at_budget": 0.4,
+      "recall_at_budget": 0.36446469248291574,
+      "caught": 160,
+      "reviews": 400,
+      "frauds": 439,
+      "payments": 24000
+    }
+  },
+  "test_recall_gain_over_amount_95pct_day_bootstrap": [
+    0.25555220883534135,
+    0.37108500669344047
+  ],
+  "budget_sensitivity": {
+    "10": {
+      "average_precision": 0.34398358896001463,
+      "precision_at_budget": 0.54,
+      "recall_at_budget": 0.2460136674259681,
+      "caught": 108,
+      "reviews": 200,
+      "frauds": 439,
+      "payments": 24000
+    },
+    "20": {
+      "average_precision": 0.34398358896001463,
+      "precision_at_budget": 0.4,
+      "recall_at_budget": 0.36446469248291574,
+      "caught": 160,
+      "reviews": 400,
+      "frauds": 439,
+      "payments": 24000
+    },
+    "40": {
+      "average_precision": 0.34398358896001463,
+      "precision_at_budget": 0.27,
+      "recall_at_budget": 0.4920273348519362,
+      "caught": 216,
+      "reviews": 800,
+      "frauds": 439,
+      "payments": 24000
+    }
+  }
+}

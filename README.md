@@ -4,6 +4,10 @@
 
 My personal portfolio website as a B.Tech AI & ML student and developer: projects, internships, skills and resume in one place.
 
+## Machine learning project
+
+[Payment Risk Ranking](projects/payment-risk-ranking) compares fraud detection models under a daily review budget and includes a reproducible benchmark on 108,000 simulated payments.
+
 ## Tech used
 
 - HTML5

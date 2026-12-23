@@ -1,0 +1,5 @@
+segment,payments,frauds,reviews,caught,recall,precision
+fewer_than_5_prior_payments,65,0,1,0,,0.0
+at_least_5_prior_payments,23935,439,399,160,0.36446469248291574,0.40100250626566414
+previously_seen_device,22833,310,282,86,0.27741935483870966,0.3049645390070922
+new_device_for_account,1167,129,118,74,0.5736434108527132,0.6271186440677966

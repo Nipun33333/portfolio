@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "payment-risk-ranking"
+version = "1.0.0"
+description = "A temporal benchmark for capacity-constrained payment fraud review"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "pandas>=2.2,<3", "scikit-learn>=1.5,<1.9", "threadpoolctl>=3.4,<4", "joblib>=1.4,<2"]
+
+[project.scripts]
+riskrank = "riskrank.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["riskrank*"]
